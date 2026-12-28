@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p4_kpi_budget_global",
+  "position": {
+    "x": 20,
+    "y": 88,
+    "z": 2000,
+    "height": 112,
+    "width": 405,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fait_Indicateurs_Education"
+                    }
+                  },
+                  "Property": "Budget Global MEN (M DH)"
+                }
+              },
+              "queryRef": "Fait_Indicateurs_Education.Budget Global MEN (M DH)",
+              "nativeQueryRef": "Budget Global MEN (M DH)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

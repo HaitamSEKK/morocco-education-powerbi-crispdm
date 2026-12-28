@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p4_kpi_ratio_primaire",
+  "position": {
+    "x": 855,
+    "y": 88,
+    "z": 4000,
+    "height": 112,
+    "width": 405,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fait_Indicateurs_Education"
+                    }
+                  },
+                  "Property": "Ratio Eleves Enseignant Primaire"
+                }
+              },
+              "queryRef": "Fait_Indicateurs_Education.Ratio Eleves Enseignant Primaire",
+              "nativeQueryRef": "Ratio Eleves Enseignant Primaire"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
