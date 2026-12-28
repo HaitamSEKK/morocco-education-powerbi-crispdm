@@ -1,0 +1,105 @@
+/// Dimension Indicateur : 31 indicateurs répartis sur 7 domaines.
+table Dim_Indicateur
+	lineageTag: cd3bb94d-0937-4b18-abbe-d0aee573e05b
+
+	column Indicateur_ID
+		dataType: string
+		isKey
+		lineageTag: 734d15c6-bc37-4354-b622-bc8b85773ce4
+		summarizeBy: none
+		sourceColumn: Indicateur_ID
+
+	column Domaine
+		dataType: string
+		lineageTag: 6592ecb6-446f-45ff-bd5d-9ce48e7492fd
+		summarizeBy: none
+		sourceColumn: Domaine
+
+	column Sous_Domaine
+		dataType: string
+		lineageTag: 835cc49a-1c72-48c7-b08c-d0b44184df3e
+		summarizeBy: none
+		sourceColumn: Sous_Domaine
+
+	column Indicateur_Nom
+		dataType: string
+		lineageTag: 9609febc-2de4-4f9c-912f-3828a394f16b
+		summarizeBy: none
+		sourceColumn: Indicateur_Nom
+		sortByColumn: Indicateur_ID
+
+	column Niveau_Enseignement
+		dataType: string
+		lineageTag: 0a657ce7-a413-49a8-a05f-f56638c20475
+		summarizeBy: none
+		sourceColumn: Niveau_Enseignement
+
+	column Unite
+		dataType: string
+		lineageTag: 5c41b2ee-3a30-4639-a8c0-5e829199fa94
+		summarizeBy: none
+		sourceColumn: Unite
+
+	column Type_Metrique
+		dataType: string
+		lineageTag: 277f6e3c-79cb-442a-ab50-edb57e3cbe3f
+		summarizeBy: none
+		sourceColumn: Type_Metrique
+
+	column Sens_Positif
+		dataType: string
+		lineageTag: f3cccc6e-51ab-4efa-aa23-6bddee5159e1
+		summarizeBy: none
+		sourceColumn: Sens_Positif
+
+	column Source_Institution
+		dataType: string
+		lineageTag: da777f1c-34fc-4782-ae98-3e78ce6badda
+		summarizeBy: none
+		sourceColumn: Source_Institution
+
+	column Note_Methodologique
+		dataType: string
+		lineageTag: b8e222f9-c320-42d7-9409-24a63d88a3b5
+		summarizeBy: none
+		sourceColumn: Note_Methodologique
+
+	partition Dim_Indicateur = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "Dim_Indicateur.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Espaces et caractères invisibles nettoyés" = Table.TransformColumns(#"En-têtes promus", {
+						{"Indicateur_ID", each Text.Clean(Text.Trim(_)), type text},
+						{"Domaine", each Text.Clean(Text.Trim(_)), type text},
+						{"Sous_Domaine", each Text.Clean(Text.Trim(_)), type text},
+						{"Indicateur_Nom", each Text.Clean(Text.Trim(_)), type text},
+						{"Niveau_Enseignement", each Text.Clean(Text.Trim(_)), type text},
+						{"Unite", each Text.Clean(Text.Trim(_)), type text},
+						{"Type_Metrique", each Text.Clean(Text.Trim(_)), type text},
+						{"Sens_Positif", each Text.Clean(Text.Trim(_)), type text},
+						{"Source_Institution", each Text.Clean(Text.Trim(_)), type text},
+						{"Note_Methodologique", each Text.Clean(Text.Trim(_)), type text}
+					}),
+					#"Type modifié" = Table.TransformColumnTypes(#"Espaces et caractères invisibles nettoyés", {
+						{"Indicateur_ID", type text},
+						{"Domaine", type text},
+						{"Sous_Domaine", type text},
+						{"Indicateur_Nom", type text},
+						{"Niveau_Enseignement", type text},
+						{"Unite", type text},
+						{"Type_Metrique", type text},
+						{"Sens_Positif", type text},
+						{"Source_Institution", type text},
+						{"Note_Methodologique", type text}
+					}, "en-US"),
+					#"ID standardisé en majuscules" = Table.TransformColumns(#"Type modifié", {{"Indicateur_ID", Text.Upper, type text}}),
+					#"Clés valides filtrées" = Table.SelectRows(#"ID standardisé en majuscules", each [Indicateur_ID] <> null and [Indicateur_ID] <> ""),
+					#"Doublons supprimés" = Table.Distinct(#"Clés valides filtrées", {"Indicateur_ID"}),
+					#"Lignes triées" = Table.Sort(#"Doublons supprimés", {{"Indicateur_ID", Order.Ascending}})
+				in
+					#"Lignes triées"
+
+	annotation PBI_ResultType = Table
+
