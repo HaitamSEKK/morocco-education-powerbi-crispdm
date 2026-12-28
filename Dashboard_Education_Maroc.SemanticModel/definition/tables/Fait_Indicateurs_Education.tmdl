@@ -1,0 +1,168 @@
+/// Table de faits (format long) : valeur annuelle de chaque indicateur par segment de population.
+table Fait_Indicateurs_Education
+	lineageTag: 6eb14fea-167c-46c6-adcc-3ce67e6535e4
+
+	/// Moyenne des valeurs dans le contexte de filtre courant. À lire avec UN seul indicateur sélectionné.
+	measure 'Valeur Indicateur' = AVERAGE(Fait_Indicateurs_Education[Valeur])
+		formatString: #,0.00
+		displayFolder: 1. Mesures de base
+		lineageTag: 8eac6955-2561-42d7-a249-4962e7364e2b
+
+	/// Valeur de l'année civile précédente (N-1). BLANK si l'année N-1 n'existe pas dans la série.
+	measure 'Valeur N-1' = CALCULATE([Valeur Indicateur], FILTER(ALL(Dim_Temps), Dim_Temps[Annee_Civile] = MAX(Dim_Temps[Annee_Civile]) - 1))
+		formatString: #,0.00
+		displayFolder: 1. Mesures de base
+		lineageTag: 1877ccea-2344-462f-b685-6ba953c5a564
+
+	/// Écart N vs N-1. Version sécurisée : BLANK si N ou N-1 est absent (années isolées 2002, 2004, 2014...).
+	measure 'Variation Annuelle (pts)' =
+			VAR _ValeurN = [Valeur Indicateur]
+			VAR _ValeurN1 = [Valeur N-1]
+			RETURN
+				IF ( NOT ISBLANK ( _ValeurN ) && NOT ISBLANK ( _ValeurN1 ), _ValeurN - _ValeurN1 )
+		formatString: +#,0.00;-#,0.00;0.00
+		displayFolder: 1. Mesures de base
+		lineageTag: 1ad717be-c3f5-4ed7-9ef6-c966d33c60a5
+
+	/// Écart Urbain - Rural. Utilise SEG_URB - SEG_RUR si disponibles, sinon bascule sur le comparatif Urbain vs Rural diplômés (IND_27).
+	measure 'Ecart Urbain Rural' =
+			VAR _Urbain = CALCULATE ( [Valeur Indicateur], Dim_Segment[Segment_ID] = "SEG_URB" )
+			VAR _Rural = CALCULATE ( [Valeur Indicateur], Dim_Segment[Segment_ID] = "SEG_RUR" )
+			VAR _UrbDip = CALCULATE ( [Valeur Indicateur], REMOVEFILTERS ( Dim_Indicateur ), Dim_Indicateur[Indicateur_ID] = "IND_27", Dim_Segment[Segment_ID] = "SEG_URB_DIP" )
+			VAR _RurDip = CALCULATE ( [Valeur Indicateur], REMOVEFILTERS ( Dim_Indicateur ), Dim_Indicateur[Indicateur_ID] = "IND_27", Dim_Segment[Segment_ID] = "SEG_RUR_DIP" )
+			RETURN
+				IF (
+					NOT ISBLANK ( _Urbain ) && NOT ISBLANK ( _Rural ),
+					_Urbain - _Rural,
+					IF ( NOT ISBLANK ( _UrbDip ) && NOT ISBLANK ( _RurDip ), _UrbDip - _RurDip )
+				)
+		formatString: +#,0.00;-#,0.00;0.00
+		displayFolder: 2. Équité
+		lineageTag: b93a9c7a-5d8f-48b5-90bc-ebd4df222f05
+
+	/// Indice de parité Femmes / Hommes (1 = parité). DIVIDE renvoie BLANK si l'un des deux sexes manque.
+	measure 'Indice Parite F_H' = DIVIDE(CALCULATE([Valeur Indicateur], Dim_Segment[Segment_ID] = "SEG_FEM"), CALCULATE([Valeur Indicateur], Dim_Segment[Segment_ID] = "SEG_HOM"))
+		formatString: 0.00
+		displayFolder: 2. Équité
+		lineageTag: 18b1aafc-c9f9-4ccc-b6ca-1150985e138c
+
+	/// Budget global réalisé du MEN (Millions DH) - Ensemble National.
+	measure 'Budget Global MEN (M DH)' = CALCULATE([Valeur Indicateur], Dim_Indicateur[Indicateur_ID] = "IND_23", Dim_Segment[Segment_ID] = "SEG_NAT")
+		formatString: #,0.00
+		displayFolder: 3. Financement & Encadrement
+		lineageTag: ef415106-bc97-4214-8d69-01cb0a472a2c
+
+	/// Part du budget du MEN dans le budget général de l'État (%).
+	measure 'Part Budget Etat (%)' = CALCULATE([Valeur Indicateur], Dim_Indicateur[Indicateur_ID] = "IND_26", Dim_Segment[Segment_ID] = "SEG_NAT")
+		formatString: 0.00" %"
+		displayFolder: 3. Financement & Encadrement
+		lineageTag: 24fdeeb0-cf0e-48ed-b98d-b154edbf033c
+
+	/// Ratio élèves publics par enseignant public au primaire.
+	measure 'Ratio Eleves Enseignant Primaire' = CALCULATE([Valeur Indicateur], Dim_Indicateur[Indicateur_ID] = "IND_18", Dim_Segment[Segment_ID] = "SEG_NAT")
+		formatString: 0.00
+		displayFolder: 3. Financement & Encadrement
+		lineageTag: 11ba00db-86c9-40ea-bd3d-dde379285f15
+
+	/// Taux de chômage en milieu urbain - diplôme de niveau supérieur (%).
+	measure 'Chomage Urbain Superieur (%)' = CALCULATE([Valeur Indicateur], Dim_Indicateur[Indicateur_ID] = "IND_27", Dim_Segment[Segment_ID] = "SEG_URB_SUP")
+		formatString: 0.00" %"
+		displayFolder: 4. Insertion & Chômage
+		lineageTag: 86b1771b-980a-48ea-a6c4-b149115ec051
+
+	/// Taux de chômage en milieu urbain - sans diplôme (%).
+	measure 'Chomage Urbain Sans Diplome (%)' = CALCULATE([Valeur Indicateur], Dim_Indicateur[Indicateur_ID] = "IND_27", Dim_Segment[Segment_ID] = "SEG_URB_NODIP")
+		formatString: 0.00" %"
+		displayFolder: 4. Insertion & Chômage
+		lineageTag: 1d1348a1-4724-46be-a7e6-19e2f10e681f
+
+	/// Taux de chômage en milieu rural - ayant un diplôme (%).
+	measure 'Chomage Rural Diplomes (%)' = CALCULATE([Valeur Indicateur], Dim_Indicateur[Indicateur_ID] = "IND_27", Dim_Segment[Segment_ID] = "SEG_RUR_DIP")
+		formatString: 0.00" %"
+		displayFolder: 4. Insertion & Chômage
+		lineageTag: 42e444ca-8014-423b-8cb1-8b2065126626
+
+	column Fait_ID
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 32affa0a-d8af-4a36-8680-0b689ded13dc
+		summarizeBy: none
+		sourceColumn: Fait_ID
+
+	column Annee_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 87c8eb50-aeaa-4cd2-af27-9546cc2da8ff
+		summarizeBy: none
+		sourceColumn: Annee_ID
+
+	column Indicateur_ID
+		dataType: string
+		isHidden
+		lineageTag: 345a563d-74a1-4a3b-a251-e688f563f7f3
+		summarizeBy: none
+		sourceColumn: Indicateur_ID
+
+	column Segment_ID
+		dataType: string
+		isHidden
+		lineageTag: 1f9897fa-6c61-45ac-a586-1c373ad06ddf
+		summarizeBy: none
+		sourceColumn: Segment_ID
+
+	column Valeur
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8b136be0-9cab-40ad-b16b-a9fc3a2f2f42
+		summarizeBy: none
+		sourceColumn: Valeur
+
+	column Type_Source_Donnee
+		dataType: string
+		lineageTag: 72cafb33-3389-4dd6-9b68-cfb4039d342a
+		summarizeBy: none
+		sourceColumn: Type_Source_Donnee
+
+	column Fichier_Source
+		dataType: string
+		lineageTag: cf334b5f-8ccb-4702-8b4b-8e23152dd1b9
+		summarizeBy: none
+		sourceColumn: Fichier_Source
+
+	partition Fait_Indicateurs_Education = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "Fait_Indicateurs_Education.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Espaces et caractères invisibles nettoyés" = Table.TransformColumns(#"En-têtes promus", {
+						{"Indicateur_ID", each Text.Clean(Text.Trim(_)), type text},
+						{"Segment_ID", each Text.Clean(Text.Trim(_)), type text},
+						{"Type_Source_Donnee", each Text.Clean(Text.Trim(_)), type text},
+						{"Fichier_Source", each Text.Clean(Text.Trim(_)), type text}
+					}),
+					#"Type modifié (locale en-US)" = Table.TransformColumnTypes(#"Espaces et caractères invisibles nettoyés", {
+						{"Fait_ID", Int64.Type},
+						{"Annee_ID", Int64.Type},
+						{"Indicateur_ID", type text},
+						{"Segment_ID", type text},
+						{"Valeur", type number},
+						{"Type_Source_Donnee", type text},
+						{"Fichier_Source", type text}
+					}, "en-US"),
+					#"Clés étrangères standardisées" = Table.TransformColumns(#"Type modifié (locale en-US)", {
+						{"Indicateur_ID", Text.Upper, type text},
+						{"Segment_ID", Text.Upper, type text}
+					}),
+					#"Valeurs nulles filtrées" = Table.SelectRows(#"Clés étrangères standardisées", each [Fait_ID] <> null and [Annee_ID] <> null and [Indicateur_ID] <> null and [Indicateur_ID] <> "" and [Segment_ID] <> null and [Segment_ID] <> "" and [Valeur] <> null),
+					#"Erreurs supprimées" = Table.RemoveRowsWithErrors(#"Valeurs nulles filtrées", {"Fait_ID", "Annee_ID", "Valeur"}),
+					#"Doublons supprimés (grain unique)" = Table.Distinct(#"Erreurs supprimées", {"Annee_ID", "Indicateur_ID", "Segment_ID"}),
+					#"Lignes triées" = Table.Sort(#"Doublons supprimés (grain unique)", {{"Fait_ID", Order.Ascending}})
+				in
+					#"Lignes triées"
+
+	annotation PBI_ResultType = Table
+
