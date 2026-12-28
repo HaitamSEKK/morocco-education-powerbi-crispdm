@@ -1,0 +1,12 @@
+﻿Segment_ID,Segment_Libelle,Axe_Disparite,Milieu,Sexe,Niveau_Diplome
+SEG_NAT,National (Ensemble),1. Ensemble National,National,Tous,Tous
+SEG_URB,Milieu Urbain,2. Milieu de résidence,Urbain,Tous,Tous
+SEG_RUR,Milieu Rural,2. Milieu de résidence,Rural,Tous,Tous
+SEG_HOM,Sexe Masculin,3. Genre / Sexe,National,Masculin,Tous
+SEG_FEM,Sexe Féminin,3. Genre / Sexe,National,Féminin,Tous
+SEG_URB_NODIP,Urbain - Sans diplôme,4. Milieu × Diplôme,Urbain,Tous,Sans diplôme
+SEG_URB_DIP,Urbain - Ayant un diplôme (Ensemble),4. Milieu × Diplôme,Urbain,Tous,Ayant un diplôme
+SEG_URB_MOY,Urbain - Diplôme niveau moyen,4. Milieu × Diplôme,Urbain,Tous,Niveau moyen
+SEG_URB_SUP,Urbain - Diplôme niveau supérieur,4. Milieu × Diplôme,Urbain,Tous,Niveau supérieur
+SEG_RUR_NODIP,Rural - Sans diplôme,4. Milieu × Diplôme,Rural,Tous,Sans diplôme
+SEG_RUR_DIP,Rural - Ayant un diplôme (Ensemble),4. Milieu × Diplôme,Rural,Tous,Ayant un diplôme
