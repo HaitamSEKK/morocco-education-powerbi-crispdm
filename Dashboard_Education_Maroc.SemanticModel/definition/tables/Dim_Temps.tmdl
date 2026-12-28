@@ -1,0 +1,65 @@
+/// Dimension Temps : 14 années (2002-2025), série annuelle continue 2018-2024.
+table Dim_Temps
+	lineageTag: 74aa0caa-92ed-4ae5-99ae-242e01531712
+
+	column Annee_ID
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 14217cd2-e3bb-40aa-9270-cf67712f7cc3
+		summarizeBy: none
+		sourceColumn: Annee_ID
+
+	column Annee_Civile
+		dataType: int64
+		formatString: 0
+		lineageTag: c18b32c7-e331-4694-bb52-fab552a3a1a9
+		summarizeBy: none
+		sourceColumn: Annee_Civile
+
+	column Annee_Scolaire
+		dataType: string
+		lineageTag: a5016050-f046-4800-95ad-ca43e32b8ba5
+		summarizeBy: none
+		sourceColumn: Annee_Scolaire
+		sortByColumn: Annee_Civile
+
+	column Periode_Strategique
+		dataType: string
+		lineageTag: 9506e2f7-0a58-4994-893a-22a4951406ed
+		summarizeBy: none
+		sourceColumn: Periode_Strategique
+
+	column Statut_Serie
+		dataType: string
+		lineageTag: 8864f3db-a693-4723-be8c-034971140e58
+		summarizeBy: none
+		sourceColumn: Statut_Serie
+
+	partition Dim_Temps = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "Dim_Temps.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Espaces et caractères invisibles nettoyés" = Table.TransformColumns(#"En-têtes promus", {
+						{"Annee_Scolaire", each Text.Clean(Text.Trim(_)), type text},
+						{"Periode_Strategique", each Text.Clean(Text.Trim(_)), type text},
+						{"Statut_Serie", each Text.Clean(Text.Trim(_)), type text}
+					}),
+					#"Type modifié" = Table.TransformColumnTypes(#"Espaces et caractères invisibles nettoyés", {
+						{"Annee_ID", Int64.Type},
+						{"Annee_Civile", Int64.Type},
+						{"Annee_Scolaire", type text},
+						{"Periode_Strategique", type text},
+						{"Statut_Serie", type text}
+					}, "en-US"),
+					#"Clés valides filtrées" = Table.SelectRows(#"Type modifié", each [Annee_ID] <> null and [Annee_Civile] <> null),
+					#"Doublons supprimés" = Table.Distinct(#"Clés valides filtrées", {"Annee_ID"}),
+					#"Lignes triées" = Table.Sort(#"Doublons supprimés", {{"Annee_Civile", Order.Ascending}})
+				in
+					#"Lignes triées"
+
+	annotation PBI_ResultType = Table
+
