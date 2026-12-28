@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "EquiteTerritorialeGenre",
+  "displayName": "Équité Territoriale & Genre",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "p2_segment_annee",
+      "target": "p2_histogramme_milieu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_segment_indicateur",
+      "target": "p2_histogramme_milieu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_segment_annee",
+      "target": "p2_courbe_genre",
+      "type": "NoFilter"
+    }
+  ]
+}

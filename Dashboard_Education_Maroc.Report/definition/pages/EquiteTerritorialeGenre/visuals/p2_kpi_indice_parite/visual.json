@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p2_kpi_indice_parite",
+  "position": {
+    "x": 645,
+    "y": 88,
+    "z": 4000,
+    "height": 112,
+    "width": 615,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fait_Indicateurs_Education"
+                    }
+                  },
+                  "Property": "Indice Parite F_H"
+                }
+              },
+              "queryRef": "Fait_Indicateurs_Education.Indice Parite F_H",
+              "nativeQueryRef": "Indice Parite F_H"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "311f252312167502c300",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fait_Indicateurs_Education"
+              }
+            },
+            "Property": "Indice Parite F_H"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
