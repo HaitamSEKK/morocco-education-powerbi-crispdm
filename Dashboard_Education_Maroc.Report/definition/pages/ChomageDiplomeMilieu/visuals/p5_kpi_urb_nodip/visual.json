@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p5_kpi_urb_nodip",
+  "position": {
+    "x": 437,
+    "y": 88,
+    "z": 3000,
+    "height": 112,
+    "width": 406,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fait_Indicateurs_Education"
+                    }
+                  },
+                  "Property": "Chomage Urbain Sans Diplome (%)"
+                }
+              },
+              "queryRef": "Fait_Indicateurs_Education.Chomage Urbain Sans Diplome (%)",
+              "nativeQueryRef": "Chomage Urbain Sans Diplome (%)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
