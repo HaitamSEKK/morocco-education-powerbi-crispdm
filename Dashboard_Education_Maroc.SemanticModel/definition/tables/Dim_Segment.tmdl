@@ -1,0 +1,72 @@
+/// Dimension Segment : 11 segments (National, Milieu, Sexe, Milieu x Diplôme).
+table Dim_Segment
+	lineageTag: 0e8c6ca5-6db5-4edb-8402-0a3c7e85a155
+
+	column Segment_ID
+		dataType: string
+		isKey
+		lineageTag: de01ccc2-a212-4ccf-affa-0c8d2dee8379
+		summarizeBy: none
+		sourceColumn: Segment_ID
+
+	column Segment_Libelle
+		dataType: string
+		lineageTag: 516cfeea-6f23-4209-9853-745428f3716f
+		summarizeBy: none
+		sourceColumn: Segment_Libelle
+
+	column Axe_Disparite
+		dataType: string
+		lineageTag: 547fb56e-b017-462e-844d-7914e2bf7da1
+		summarizeBy: none
+		sourceColumn: Axe_Disparite
+
+	column Milieu
+		dataType: string
+		lineageTag: cf530451-b1c4-4f76-84d5-7b5304997a80
+		summarizeBy: none
+		sourceColumn: Milieu
+
+	column Sexe
+		dataType: string
+		lineageTag: 6d26f695-a2a7-4424-9137-cbc8bb988db6
+		summarizeBy: none
+		sourceColumn: Sexe
+
+	column Niveau_Diplome
+		dataType: string
+		lineageTag: 3efaa689-8a08-42c8-9049-e8898f64a3c3
+		summarizeBy: none
+		sourceColumn: Niveau_Diplome
+
+	partition Dim_Segment = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "Dim_Segment.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					#"Espaces et caractères invisibles nettoyés" = Table.TransformColumns(#"En-têtes promus", {
+						{"Segment_ID", each Text.Clean(Text.Trim(_)), type text},
+						{"Segment_Libelle", each Text.Clean(Text.Trim(_)), type text},
+						{"Axe_Disparite", each Text.Clean(Text.Trim(_)), type text},
+						{"Milieu", each Text.Clean(Text.Trim(_)), type text},
+						{"Sexe", each Text.Clean(Text.Trim(_)), type text},
+						{"Niveau_Diplome", each Text.Clean(Text.Trim(_)), type text}
+					}),
+					#"Type modifié" = Table.TransformColumnTypes(#"Espaces et caractères invisibles nettoyés", {
+						{"Segment_ID", type text},
+						{"Segment_Libelle", type text},
+						{"Axe_Disparite", type text},
+						{"Milieu", type text},
+						{"Sexe", type text},
+						{"Niveau_Diplome", type text}
+					}, "en-US"),
+					#"ID standardisé en majuscules" = Table.TransformColumns(#"Type modifié", {{"Segment_ID", Text.Upper, type text}}),
+					#"Clés valides filtrées" = Table.SelectRows(#"ID standardisé en majuscules", each [Segment_ID] <> null and [Segment_ID] <> ""),
+					#"Doublons supprimés" = Table.Distinct(#"Clés valides filtrées", {"Segment_ID"}),
+					#"Lignes triées" = Table.Sort(#"Doublons supprimés", {{"Axe_Disparite", Order.Ascending}, {"Segment_ID", Order.Ascending}})
+				in
+					#"Lignes triées"
+
+	annotation PBI_ResultType = Table
+
