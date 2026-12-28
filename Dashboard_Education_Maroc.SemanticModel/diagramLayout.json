@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 363.70167269988144,
+            "y": 483.6032094407451
+          },
+          "nodeIndex": "Dim_Indicateur",
+          "nodeLineageTag": "cd3bb94d-0937-4b18-abbe-d0aee573e05b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 620.22133757043548,
+            "y": -50
+          },
+          "nodeIndex": "Dim_Segment",
+          "nodeLineageTag": "0e8c6ca5-6db5-4edb-8402-0a3c7e85a155",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 259.95542607430377
+          },
+          "nodeIndex": "Dim_Temps",
+          "nodeLineageTag": "74aa0caa-92ed-4ae5-99ae-242e01531712",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 335.78142115189837,
+            "y": 129.88824017966306
+          },
+          "nodeIndex": "Fait_Indicateurs_Education",
+          "nodeLineageTag": "6eb14fea-167c-46c6-adcc-3ce67e6535e4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

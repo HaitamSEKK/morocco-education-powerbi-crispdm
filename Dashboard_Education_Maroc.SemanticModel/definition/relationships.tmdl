@@ -1,0 +1,12 @@
+relationship 5b1e7c2a-3f4d-4a8b-9c61-0e2d4f6a8b11
+	fromColumn: Fait_Indicateurs_Education.Annee_ID
+	toColumn: Dim_Temps.Annee_ID
+
+relationship 6c2f8d3b-4a5e-4b9c-8d72-1f3e5a7b9c22
+	fromColumn: Fait_Indicateurs_Education.Indicateur_ID
+	toColumn: Dim_Indicateur.Indicateur_ID
+
+relationship 7d3a9e4c-5b6f-4cad-9e83-2a4f6b8cad33
+	fromColumn: Fait_Indicateurs_Education.Segment_ID
+	toColumn: Dim_Segment.Segment_ID
+
