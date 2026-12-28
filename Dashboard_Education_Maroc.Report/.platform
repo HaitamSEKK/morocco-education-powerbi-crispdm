@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dashboard_Education_Maroc"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9e4b3c72-5c8d-4f26-8b1e-7d2f3a4c5b62"
+  }
+}
