@@ -1,0 +1,22 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder","Dim_Temps","Dim_Indicateur","Dim_Segment","Fait_Indicateurs_Education"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Temps
+ref table Dim_Indicateur
+ref table Dim_Segment
+ref table Fait_Indicateurs_Education
+
+ref cultureInfo fr-FR
+

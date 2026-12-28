@@ -1,0 +1,6 @@
+/// Dossier contenant les 4 fichiers CSV (doit se terminer par un antislash).
+expression DataFolder = "C:\Users\ASUS\Desktop\PowerBI_Education_Maroc\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: f66a87b6-22aa-45e2-a8d6-19bd4401bb62
+
+	annotation PBI_ResultType = Text
+
