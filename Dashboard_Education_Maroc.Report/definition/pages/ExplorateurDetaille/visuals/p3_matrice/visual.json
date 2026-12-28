@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "p3_matrice",
+  "position": {
+    "x": 20,
+    "y": 88,
+    "z": 3000,
+    "height": 616,
+    "width": 1240,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Indicateur"
+                    }
+                  },
+                  "Property": "Domaine"
+                }
+              },
+              "queryRef": "Dim_Indicateur.Domaine",
+              "nativeQueryRef": "Domaine",
+              "active": true,
+              "displayName": "Domaine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Indicateur"
+                    }
+                  },
+                  "Property": "Indicateur_Nom"
+                }
+              },
+              "queryRef": "Dim_Indicateur.Indicateur_Nom",
+              "nativeQueryRef": "Indicateur_Nom",
+              "active": true,
+              "displayName": "Indicateur"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Temps"
+                    }
+                  },
+                  "Property": "Annee_Civile"
+                }
+              },
+              "queryRef": "Dim_Temps.Annee_Civile",
+              "nativeQueryRef": "Annee_Civile",
+              "active": true,
+              "displayName": "Année"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fait_Indicateurs_Education"
+                    }
+                  },
+                  "Property": "Valeur Indicateur"
+                }
+              },
+              "queryRef": "Fait_Indicateurs_Education.Valeur Indicateur",
+              "nativeQueryRef": "Valeur Indicateur"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Matrice des indicateurs par année'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
